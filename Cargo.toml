@@ -78,7 +78,7 @@ strum = { version = "0.28", features = ["derive"] }
 thiserror = "2"
 wasm-bindgen-futures = "0.4"
 wgpu = "30.0.1"
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Memory"] }
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Diagnostics_Debug", "Win32_System_Memory", "Win32_System_Threading"] }
 zerocopy = { version = "0.8", features = ["derive"] }
 
 # Local crates

@@ -29,6 +29,10 @@ None of these needs `MeshOracle` or the channel pass.
   (`core, jit: ...`) and on the GPU (`wgpu: sqrt of an argument ...`).
   `Grad::sqrt` divided by `2 sqrt(v)`, which is 0 / 0 where both are zero, as
   `length(max(d, 0))` is deep inside an exact box.
+- **The JIT runs on Windows on ARM64** (`jit: flush the instruction cache through
+  Windows on ARM64`). The aarch64 flush written for Linux faults with an illegal
+  instruction there, so every JIT evaluation died; Windows calls
+  `FlushInstructionCache` instead.
 - **Progress from the mesher**: `Settings::progress`, for the multithreaded build
   (`mesh: an optional progress callback ...`) and for a single-threaded one
   (`mesh: progress for a single-threaded octree build`).
